@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Grove.Challenge",
+  "solution_module": "Grove.Solution",
+  "theorem_names": ["Grove.distinct_areas", "Grove.linear"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

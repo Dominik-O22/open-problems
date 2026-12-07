@@ -1,0 +1,29 @@
+# Open problems, solved in Lean
+
+Results on open mathematical problems, each proved in Lean 4 and checked against a separate statement file. One folder per
+problem. Each folder has a `Challenge.lean` with the statement and `sorry`, a `Solution.lean` that proves the same statement,
+and a `README.md` with the problem, the proof idea and its history.
+
+| Problem | Result | Folder |
+|---|---|---|
+| Grove (1990): triangulations of convex polygons with many distinct triangle areas | `t(n)` is linear: every convex `n`-gon has a triangulation with at least `(n-2)²/(3n-4) > (n-3)/3` triangles of pairwise distinct areas | [Grove](Grove) |
+
+## Build and check
+
+Lean 4.35.0 and Mathlib v4.35.0, nothing else.
+
+```
+lake exe cache get
+lake build
+lake comparator --config Grove/comparator.json
+```
+
+The comparator checks that the solution proves exactly the statements in the challenge file, using only the axioms
+`propext`, `Classical.choice` and `Quot.sound`.
+
+## Provenance
+
+AI agents (Claude, by Anthropic, in Claude Code) found the arguments and wrote the Lean code under my direction. No human
+mathematician has reviewed them. The Lean statements are the claims; the prose is an explanation.
+
+Licence: Apache-2.0.
