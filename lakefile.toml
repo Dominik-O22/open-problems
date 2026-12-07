@@ -1,6 +1,6 @@
 name = "OpenProblems"
 version = "0.1.0"
-defaultTargets = ["Grove"]
+defaultTargets = ["Grove", "Zalcman"]
 
 [leanOptions]
 autoImplicit = false
@@ -8,8 +8,12 @@ autoImplicit = false
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.35.0"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Grove"
 globs = ["Grove.+"]
+
+[[lean_lib]]
+name = "Zalcman"
+globs = ["Zalcman.+"]

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Zalcman.Challenge",
+  "solution_module": "Zalcman.Solution",
+  "theorem_names": ["Zalcman.zalcman"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

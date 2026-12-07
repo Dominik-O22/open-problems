@@ -7,15 +7,18 @@ and a `README.md` with the problem, the proof idea and its history.
 | Problem | Result | Folder |
 |---|---|---|
 | Grove (1990): triangulations of convex polygons with many distinct triangle areas | `t(n)` is linear: every convex `n`-gon has a triangulation with at least `(n-2)²/(3n-4) > (n-3)/3` triangles of pairwise distinct areas | [Grove](Grove) |
+| Zalcman (Hayman-Lingham 2.45): roots of `J₀(z) = 1` on rays | Yes, at most one root on each ray from the origin, and `(\|J₀(te^{iθ})\|² - 1)/t²` is strictly increasing in `t` | [Zalcman](Zalcman) |
 
 ## Build and check
 
-Lean 4.35.0 and Mathlib v4.35.0, nothing else.
+Lean 4.36.0 and Mathlib v4.36.0, nothing else. One file of [SymLean](https://github.com/lean-dojo/SymLean) (Apache-2.0)
+is copied into `Zalcman/Vendor`.
 
 ```
 lake exe cache get
 lake build
 lake comparator --config Grove/comparator.json
+lake comparator --config Zalcman/comparator.json
 ```
 
 The comparator checks that the solution proves exactly the statements in the challenge file, using only the axioms
