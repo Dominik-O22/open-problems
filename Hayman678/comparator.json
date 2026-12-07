@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Hayman678.Challenge",
+  "solution_module": "Hayman678.Solution",
+  "theorem_names": ["Hayman678.area_ge", "Hayman678.area_id", "Hayman678.eq_id_of_area_eq"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
