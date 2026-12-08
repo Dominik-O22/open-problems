@@ -1,6 +1,6 @@
 name = "OpenProblems"
 version = "0.1.0"
-defaultTargets = ["Grove", "Zalcman", "Hayman678"]
+defaultTargets = ["Grove", "Zalcman", "Hayman678", "Hayman274"]
 
 [leanOptions]
 autoImplicit = false
@@ -21,3 +21,7 @@ globs = ["Zalcman.+"]
 [[lean_lib]]
 name = "Hayman678"
 globs = ["Hayman678.+"]
+
+[[lean_lib]]
+name = "Hayman274"
+globs = ["Hayman274.+"]
