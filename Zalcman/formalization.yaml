@@ -3,9 +3,10 @@ version: "v0.4"
 project:
   name: "Hayman-Lingham Problem 2.45 (Zalcman): J_0(z) = 1 has at most one root on each ray"
   description: >-
-    Problem 2.45 of Hayman and Lingham, Research Problems in Function Theory, posed by L. Zalcman, asks whether the equation J_0(z) = 1 has at
-    most one solution on each ray from the origin. This formalization proves that it does: for every angle theta the set of t > 0 with
-    J_0(t e^{i theta}) = 1 has at most one element, with Mathlib's Complex.besselJ. The proof shows that (|J_0(t e^{i theta})|^2 - 1) / t^2 is
+    Problem 2.45 of Hayman and Lingham, Research Problems in Function Theory, posed by L. Zalcman, asks: is it true that the equation
+    J_0(z) = 1 has at most one solution on each ray from the origin? This formalization proves that the answer is yes: for every angle theta
+    the set of t > 0 with J_0(t e^{i theta}) = 1 has at most one element, with Mathlib's Complex.besselJ. So two solutions on one open ray
+    are impossible. The proof shows that (|J_0(t e^{i theta})|^2 - 1) / t^2 is
     strictly increasing in t on every ray. This reduces to the positivity of D(z) = 1 - |J_0(z)|^2 - Re(z J_1(z) conj J_0(z)) for z != 0, which is
     proved from a power series with readable signs (small |z| and the region above the diagonal), from Laplace integral representations of J_0
     and J_1 (|z| >= 6), and from a checker written and proved sound in Lean and run by the kernel on 397 boxes (the rest).
@@ -27,9 +28,12 @@ sources:
     type: book
     relationship: formalizes
     note: >-
-      Formalizes the statement of open Problem 2.45 and answers it. The book gives no proof; the 2019 edition reports no progress. The theorem
-      and its proof are new as far as the AI agents and the maintainer could find. The book says an affirmative answer would show that the
-      exceptional set in a theorem of Delsarte and Lions is void; that consequence is not formalized, and Delsarte and Lions was not read.
+      Formalizes the statement of open Problem 2.45, for rays without their starting point (see fidelity), and answers it. The book gives no
+      proof, and the 2019 edition reports no progress. On 2026-12-07 and 2026-12-08 the AI agents searched for later answers: arXiv and general
+      web searches for the problem and for the Delsarte two-radius exceptional set, zbMATH, the survey of mean value properties arXiv
+      1904.08312, arXiv 2502.17471 on the Delsarte exceptional set in higher dimensions, and the Palomar registry. None reports an answer.
+      Novelty is therefore unknown beyond these searches. The book says an affirmative answer would show that the exceptional set in a theorem
+      of Delsarte and Lions is void; that consequence is not formalized, and Delsarte and Lions was not read.
     author_endorsement: n/a
   - title: "NIST Digital Library of Mathematical Functions, Section 10.17"
     id: "https://dlmf.nist.gov/10.17"
