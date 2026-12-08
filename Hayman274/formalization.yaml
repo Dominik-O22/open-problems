@@ -27,10 +27,10 @@ sources:
     id: "https://arxiv.org/abs/1809.07200"
     location: "Problem 2.74 (J. Williamson); Springer, Problem Books in Mathematics, 2019"
     type: book
-    relationship: other
+    relationship: formalizes
     note: >-
-      States the open problem that this formalization answers, and the definitions of V_{2p} and U_{2p} used in Challenge.lean. The 2019 edition
-      reports no progress on it. The theorem and its proof are new as far as the AI agents and the maintainer could find.
+      Formalizes the statement of open Problem 2.74 and the definitions of V_{2p} and U_{2p}, and answers it. The book gives no proof; the 2019
+      edition reports no progress. The theorem and its proof are new as far as the AI agents and the maintainer could find.
     author_endorsement: n/a
   - title: "Proof of a conjecture of Wiman"
     authors: ["Walter Bergweiler", "Alexandre Eremenko", "James K. Langley"]

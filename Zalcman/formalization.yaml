@@ -1,0 +1,86 @@
+version: "v0.4"
+
+project:
+  name: "Hayman-Lingham Problem 2.45 (Zalcman): J_0(z) = 1 has at most one root on each ray"
+  description: >-
+    Problem 2.45 of Hayman and Lingham, Research Problems in Function Theory, posed by L. Zalcman, asks whether the equation J_0(z) = 1 has at
+    most one solution on each ray from the origin. This formalization proves that it does: for every angle theta the set of t > 0 with
+    J_0(t e^{i theta}) = 1 has at most one element, with Mathlib's Complex.besselJ. The proof shows that (|J_0(t e^{i theta})|^2 - 1) / t^2 is
+    strictly increasing in t on every ray. This reduces to the positivity of D(z) = 1 - |J_0(z)|^2 - Re(z J_1(z) conj J_0(z)) for z != 0, which is
+    proved from a power series with readable signs (small |z| and the region above the diagonal), from Laplace integral representations of J_0
+    and J_1 (|z| >= 6), and from a checker written and proved sound in Lean and run by the kernel on 397 boxes (the rest).
+  authors:
+    - "Dominik Opwis"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Dominik Opwis"
+
+classification:
+  arxiv: ["math.CA", "math.CV"]
+  msc2020: ["33C10", "30C15"]
+
+sources:
+  - title: "Research Problems in Function Theory (fiftieth anniversary edition)"
+    authors: ["Walter K. Hayman", "Eleanor F. Lingham"]
+    id: "https://arxiv.org/abs/1809.07200"
+    location: "Problem 2.45 (L. Zalcman); Springer, Problem Books in Mathematics, 2019"
+    type: book
+    relationship: formalizes
+    note: >-
+      Formalizes the statement of open Problem 2.45 and answers it. The book gives no proof; the 2019 edition reports no progress. The theorem
+      and its proof are new as far as the AI agents and the maintainer could find. The book says an affirmative answer would show that the
+      exceptional set in a theorem of Delsarte and Lions is void; that consequence is not formalized, and Delsarte and Lions was not read.
+    author_endorsement: n/a
+  - title: "NIST Digital Library of Mathematical Functions, Section 10.17"
+    id: "https://dlmf.nist.gov/10.17"
+    type: other
+    relationship: background
+    note: >-
+      Hankel expansions with Olver's remainder bounds. Used only in a first, non-Lean computer-assisted proof; the Lean proof replaces them by
+      bounds derived from Laplace integrals.
+
+related_formalizations:
+  - id: "https://github.com/lean-dojo/SymLean/blob/27d1ee4/CAS/Analysis/SpecialFunctions/BesselJ.lean"
+    relationship: builds-on
+    note: >-
+      The power series of J_n with a tail bound, vendored unchanged (Apache-2.0) as Zalcman/Vendor/BesselJ.lean; only the module path differs.
+
+status:
+  scope: >-
+    The compared theorem `Zalcman.zalcman` states, for every real theta, that {t : 0 < t and besselJ 0 (t * exp(theta * I)) = 1} is a
+    subsingleton. It is proved from Mathlib without native_decide; the box computation runs in the kernel via decide +kernel.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: >-
+    A ray from the origin is parametrised as t e^{i theta} with t > 0, so the origin itself is excluded; J_0(0) = 1, so the origin is a solution
+    on every closed ray and the problem's count is of the solutions off the origin. J_0 is Mathlib's Complex.besselJ 0.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (T3 Code)"
+      tool_setup: >-
+        Claude Opus 5.5 agents found the proof, wrote the Lean statement and proof, generated the box cover with Python scripts (kept in
+        Zalcman/Middle/), and refereed the paper proof in a separate fresh-context agent. Lean 4.36.0 with Mathlib. `lake comparator --config
+        Zalcman/comparator.json` accepts the solution. On the submitted files, the independent kernel nanoda 0.4.17 (bundled with Lean 4.36.0)
+        accepts a leanexport export of the dependency closure of `zalcman` (53,020 declarations). Before the files were ported to Lean modules,
+        with otherwise identical proofs, gruszka, nano-lean and con-leche (Lean 4.36.0) also accepted the export.
+      cost:
+        wall_time: "about 8 hours from first numerics to the Lean proof"
+        spend_usd: "subscription-based"
+        hardware: "one 16-thread desktop with 32 GB RAM for Lean"
+      prompting_notes: >-
+        The human chose the problem from the Hayman-Lingham book and directed the work in conversation, without contributing mathematics.
+  spend_usd: "subscription-based"
+  notes: "No human mathematician has reviewed the argument or the Lean code. The human maintainer directed the work and is responsible for the submission."
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate Claude Opus 5.5 agent with fresh context refereed the first, computer-assisted proof and found it sound, rerunning the box
+    computations and checking the large-|z| bounds numerically. The Lean proof is checked by the comparator and three independent kernels.
+    No human review.
