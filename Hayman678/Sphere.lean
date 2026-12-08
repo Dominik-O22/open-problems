@@ -1,4 +1,8 @@
-import Hayman678.Defs
+module
+
+public import Hayman678.Defs
+
+@[expose] public section
 
 /-!
 # Hayman-Lingham 6.78: facts about spherical area

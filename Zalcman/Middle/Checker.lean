@@ -1,4 +1,8 @@
-import Zalcman.Defs
+module
+
+public import Zalcman.Defs
+
+@[expose] public section
 
 /-!
 # The box checker for `D_pos_middle`

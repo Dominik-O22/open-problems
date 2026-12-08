@@ -1,4 +1,8 @@
-import Zalcman.Vendor.BesselJ
+module
+
+public import Zalcman.Vendor.BesselJ
+
+@[expose] public section
 
 /-!
 # Zalcman's problem: shared definitions

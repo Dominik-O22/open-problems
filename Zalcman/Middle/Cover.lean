@@ -1,4 +1,8 @@
-import Zalcman.Middle.Sound
+module
+
+public import Zalcman.Middle.Sound
+
+@[expose] public section
 
 /-!
 # `D_pos_middle`: the computed middle region

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Zalcman's problem (Hayman–Lingham, *Research Problems in Function Theory*, Problem 2.45)

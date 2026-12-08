@@ -1,7 +1,11 @@
-import Zalcman.Reduction
-import Zalcman.Laplace
-import Zalcman.Large
-import Zalcman.Middle.Cover
+module
+
+public import Zalcman.Reduction
+public import Zalcman.Laplace
+public import Zalcman.Large
+public import Zalcman.Middle.Cover
+
+@[expose] public section
 
 /-!
 # Zalcman's problem (Hayman 2.45)

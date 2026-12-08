@@ -1,5 +1,9 @@
-import Zalcman.Defs
-import Mathlib.Analysis.Complex.LocallyUniformLimit
+module
+
+public import Zalcman.Defs
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+
+@[expose] public section
 
 /-!
 # Zalcman's problem: Bessel basics

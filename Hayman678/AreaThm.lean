@@ -1,4 +1,8 @@
-import Hayman678.Common
+module
+
+public import Hayman678.Common
+
+@[expose] public section
 
 /-!
 # Grönwall's area theorem, measure form

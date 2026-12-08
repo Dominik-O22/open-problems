@@ -1,0 +1,105 @@
+version: "v0.4"
+
+project:
+  name: "Hayman-Lingham Problem 2.74: no 2p + 2 consecutive zero Taylor coefficients in V_{2p}"
+  description: >-
+    Problem 2.74 of Hayman and Lingham, Research Problems in Function Theory, posed by J. Williamson, asks whether a function
+    f(z) = 1 + a_1 z + ... in U_{2p} that is not a polynomial can have 2p + 2 consecutive Taylor coefficients equal to zero. For p = 0 (the
+    Laguerre-Polya class) two consecutive zero coefficients are classically impossible. This formalization proves that no non-polynomial f in
+    V_{2p} with f(0) = 1 has 2p + 2 consecutive zero Taylor coefficients. V_{2p} contains U_{2p}, so the answer to Williamson's question is yes.
+    The bound is sharp, since exp(-z^{2p+2}) has 2p + 1 consecutive zero coefficients. The proof counts the regions of the upper half plane where
+    T/f is not real, T being the Taylor polynomial of f before the gap, and bounds the order of vanishing of f - T at 0 by deg T + 2p + 2.
+    Region counting of this kind is a known method in the theory of entire functions; the bound and the answer to 2.74 were not found in the
+    literature.
+  authors:
+    - "Dominik Opwis"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Dominik Opwis"
+
+classification:
+  arxiv: ["math.CV"]
+  msc2020: ["30D15", "30C15"]
+
+sources:
+  - title: "Research Problems in Function Theory (fiftieth anniversary edition)"
+    authors: ["Walter K. Hayman", "Eleanor F. Lingham"]
+    id: "https://arxiv.org/abs/1809.07200"
+    location: "Problem 2.74 (J. Williamson); Springer, Problem Books in Mathematics, 2019"
+    type: book
+    relationship: other
+    note: >-
+      States the open problem that this formalization answers, and the definitions of V_{2p} and U_{2p} used in Challenge.lean. The 2019 edition
+      reports no progress on it. The theorem and its proof are new as far as the AI agents and the maintainer could find.
+    author_endorsement: n/a
+  - title: "Proof of a conjecture of Wiman"
+    authors: ["Walter Bergweiler", "Alexandre Eremenko", "James K. Langley"]
+    id: "https://arxiv.org/abs/math/0207229"
+    type: paper
+    relationship: background
+    note: "Uses the same method family (counting regions cut out by level curves) for a different problem. Consulted only to compare methods."
+  - title: "Elimination theory and the nets of real rational functions"
+    authors: ["Alexandre Eremenko", "Andrei Gabrielov"]
+    id: "https://arxiv.org/abs/math/0512370"
+    type: paper
+    relationship: background
+    note: "Studies the same objects (nets of real rational functions) for a different purpose. Consulted only to compare methods."
+  - title: "The Jordan curve theorem via the Brouwer fixed point theorem"
+    authors: ["Ryuji Maehara"]
+    location: "American Mathematical Monthly 91 (1984), 641-643, Lemma 2"
+    type: paper
+    relationship: background
+    note: >-
+      Its lemma on crossing paths in a rectangle is close to the crossing lemma used here. The Lean proof of the crossing lemma uses a winding
+      number argument instead, since Mathlib has neither the Jordan curve theorem nor Brouwer's fixed point theorem.
+  - title: "Derivatives of entire functions and a question of Polya"
+    authors: ["Simon Hellerstein", "Jack Williamson"]
+    location: "Transactions of the American Mathematical Society 227 (1977)"
+    type: paper
+    relationship: background
+    note: "Work of the poser on related classes. Not read: the publisher page was behind a human check."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The compared theorem `Hayman274.no_gap` states the result for every p, every non-polynomial f in V_{2p} with f(0) = 1, finitely or
+    infinitely many zeros, and every position of the gap. It is proved from Mathlib.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: >-
+    The problem asks about U_{2p} = V_{2p} minus V_{2p-2}; the theorem covers all of V_{2p}. V_{2p} is written as exp(Q) times a canonical product
+    of genus 2p + 1 over real nonzero zeros, with Q a real polynomial of degree at most 2p + 2, Q(0) = 0 and a nonpositive coefficient of
+    z^{2p+2}. This is the book's class (a real entire function of genus at most 2p + 1 with only real zeros, times exp(-a z^{2p+2}) with a >= 0,
+    normalised by f(0) = 1), since a canonical product of smaller genus differs from the genus 2p + 1 product by the exponential of a real
+    polynomial of degree at most 2p + 1. Zeros are listed with multiplicity, as a sequence with a cutoff. Taylor coefficients are taken as
+    iterated derivatives at 0 divided by n!.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Fable 5.2", "Claude Sonnet 5.5", "Claude Haiku 5.5"]
+      framework: "Claude Code (T3 Code)"
+      tool_setup: >-
+        Claude Opus 5.5 agents did the mathematical research (reduction to power sums, the real-root case, several rounds on complex roots), wrote
+        the Lean statement and reviewed it. Claude Fable 5.2 proposed the region-counting argument that handles complex roots. Two separate Claude
+        Opus 5.5 referee agents checked the paper proof before formalization. Claude Sonnet 5.5 and Claude Haiku 5.5 workers wrote most of the
+        Lean proof from an Opus skeleton. Lean 4.36.0 with Mathlib. `lake comparator --config Hayman274/comparator.json` accepts the solution,
+        and the independent kernel nanoda 0.4.17 accepts a leanexport export of the dependency closure of `no_gap` (58,726 declarations).
+      cost:
+        wall_time: "about 20 hours from first attempt to the published proof"
+        spend_usd: "subscription-based"
+        hardware: "one 16-thread desktop with 32 GB RAM for Lean"
+      prompting_notes: >-
+        The human chose the problem from the Hayman-Lingham book and directed the work in conversation, without contributing mathematics.
+  spend_usd: "subscription-based"
+  notes: "No human mathematician has reviewed the argument or the Lean code. The human maintainer directed the work and is responsible for the submission."
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    An Opus agent checked Challenge.lean against the problem text before the proof was written. Two independent Opus agents refereed the paper
+    proof and found gaps that were fixed before formalization. No human review.

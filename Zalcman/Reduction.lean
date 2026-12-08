@@ -1,5 +1,9 @@
-import Zalcman.Series
-import Mathlib.Analysis.InnerProductSpace.Calculus
+module
+
+public import Zalcman.Series
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+
+@[expose] public section
 
 /-!
 # Zalcman's problem: from `D > 0` to the theorem

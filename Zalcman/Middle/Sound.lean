@@ -1,4 +1,8 @@
-import Zalcman.Middle.Checker
+module
+
+public import Zalcman.Middle.Checker
+
+@[expose] public section
 
 /-!
 # Soundness of the box checker

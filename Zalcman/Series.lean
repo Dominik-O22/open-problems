@@ -1,4 +1,8 @@
-import Zalcman.Basic
+module
+
+public import Zalcman.Basic
+
+@[expose] public section
 
 /-!
 # Zalcman's problem: the series of `D`

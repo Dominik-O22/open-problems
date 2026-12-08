@@ -1,6 +1,10 @@
-import Hayman678.AreaThm
-import Hayman678.Cauchy
-import Hayman678.Sphere
+module
+
+public import Hayman678.AreaThm
+public import Hayman678.Cauchy
+public import Hayman678.Sphere
+
+@[expose] public section
 
 /-!
 # Hayman-Lingham Problem 6.78 (Y. Avci)

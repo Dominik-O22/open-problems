@@ -1,4 +1,8 @@
-import Hayman678.Common
+module
+
+public import Hayman678.Common
+
+@[expose] public section
 
 /-!
 # Hayman-Lingham 6.78: the Cauchy transform of a disc
