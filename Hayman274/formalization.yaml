@@ -3,14 +3,14 @@ version: "v0.4"
 project:
   name: "Hayman-Lingham Problem 2.74: no 2p + 2 consecutive zero Taylor coefficients in V_{2p}"
   description: >-
-    Problem 2.74 of Hayman and Lingham, Research Problems in Function Theory, posed by J. Williamson, asks whether a function
-    f(z) = 1 + a_1 z + ... in U_{2p} that is not a polynomial can have 2p + 2 consecutive Taylor coefficients equal to zero. For p = 0 (the
-    Laguerre-Polya class) two consecutive zero coefficients are classically impossible. This formalization proves that no non-polynomial f in
-    V_{2p} with f(0) = 1 has 2p + 2 consecutive zero Taylor coefficients. V_{2p} contains U_{2p}, so the answer to Williamson's question is yes.
-    The bound is sharp, since exp(-z^{2p+2}) has 2p + 1 consecutive zero coefficients. The proof counts the regions of the upper half plane where
-    T/f is not real, T being the Taylor polynomial of f before the gap, and bounds the order of vanishing of f - T at 0 by deg T + 2p + 2.
-    Region counting of this kind is a known method in the theory of entire functions; the bound and the answer to 2.74 were not found in the
-    literature.
+    Problem 2.74 of Hayman and Lingham, Research Problems in Function Theory, posed by J. Williamson, asks: is it true that the Taylor series of
+    a function f(z) = 1 + a_1 z + ... in U_{2p} that is not a polynomial cannot have 2p + 2 consecutive coefficients equal to zero? For p = 0
+    (the Laguerre-Polya class) two consecutive zero coefficients are classically impossible. This formalization proves that no non-polynomial f
+    in V_{2p} with f(0) = 1 has 2p + 2 consecutive zero Taylor coefficients: such a gap is impossible. Since V_{2p} contains U_{2p}, the answer to
+    the question as the book asks it is yes. The bound is sharp, since exp(-z^{2p+2}) has 2p + 1 consecutive zero coefficients. The proof counts
+    the regions of the upper half plane where T/f is not real, T being the Taylor polynomial of f before the gap, and bounds the order of
+    vanishing of f - T at 0 by deg T + 2p + 2. Region counting of this kind is a known method in the theory of entire functions. No earlier
+    answer to Problem 2.74 was found in the searches described in the source notes; whether the result is new is otherwise unknown.
   authors:
     - "Dominik Opwis"
   license: "Apache-2.0"
@@ -29,8 +29,12 @@ sources:
     type: book
     relationship: formalizes
     note: >-
-      Formalizes the statement of open Problem 2.74 and the definitions of V_{2p} and U_{2p}, and answers it. The book gives no proof; the 2019
-      edition reports no progress. The theorem and its proof are new as far as the AI agents and the maintainer could find.
+      Formalizes the class V_{2p}, in the normalized form described under fidelity, and answers Problem 2.74 for it. The statement for U_{2p}
+      is an informal specialization of the compared theorem, since U_{2p} is contained in V_{2p}; U_{2p} itself is not defined in the Lean. The
+      book gives no proof, and the 2019 edition reports no progress. On 2026-12-08 the AI agents searched for later answers: arXiv and general
+      web searches for the problem and its wording, the Palomar registry, the Hexagon index (hexagonmath.org), and the surveys of Eremenko and
+      Langley (arXiv 0801.0692) and Eremenko and Sodin (arXiv 2401.17563). None reports an answer. Hellerstein and Williamson (1977) could not
+      be read. Novelty is therefore unknown beyond these searches.
     author_endorsement: n/a
   - title: "Proof of a conjecture of Wiman"
     authors: ["Walter Bergweiler", "Alexandre Eremenko", "James K. Langley"]
