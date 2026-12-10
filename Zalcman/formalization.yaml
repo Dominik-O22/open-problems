@@ -86,5 +86,6 @@ review:
   status: "agent-reviewed"
   notes: >-
     A separate Claude Opus 5.5 agent with fresh context refereed the first, computer-assisted proof and found it sound, rerunning the box
-    computations and checking the large-|z| bounds numerically. The Lean proof is checked by the comparator and three independent kernels.
-    No human review.
+    computations and checking the large-|z| bounds numerically. The comparator accepts the Lean proof. The submitted export was accepted by
+    Lean's default kernel and the independent checkers con-ron and NanoDa in Palomar's mechanical verification, and by nanoda 0.4.17 run
+    locally. The gruszka, nano-lean and con-leche checks apply to an earlier export, before the port to Lean modules. No human review.
